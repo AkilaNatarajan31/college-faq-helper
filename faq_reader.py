@@ -18,10 +18,11 @@ def read_faq(path):
     return sections
 
 
-sections = read_faq("data/faq.md")
+if __name__ == "__main__":
+    sections = read_faq("data/faq.md")
 
-for number, section in enumerate(sections, start=1):
-    print(number, section["title"])
+    for number, section in enumerate(sections, start=1):
+        print(number, section["title"])
 
-print()
-print("First answer:", sections[0]["text"])
+    print()
+    print("First answer:", sections[0]["text"])

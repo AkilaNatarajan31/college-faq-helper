@@ -19,7 +19,11 @@
 
         {% if question %}
         <section class="reply">
-            <p>You asked: {{ question }}</p>
+            <p><strong>You asked:</strong> {{ question }}</p>
+            {% if answer_title %}
+            <p><strong>{{ answer_title }}</strong></p>
+            {% endif %}
+            <p>{{ answer }}</p>
         </section>
         {% endif %}
     </main>
