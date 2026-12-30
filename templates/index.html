@@ -11,21 +11,48 @@
     <main>
         <h1>College FAQ Helper</h1>
 
-        <form method="post">
+        <form id="ask-form">
             <label for="question">Your question</label>
-            <input id="question" name="question" value="{{ question }}" autofocus>
+            <input id="question" name="question" type="text" placeholder="Type your question here" autofocus>
             <button type="submit">Ask</button>
         </form>
 
-        {% if question %}
-        <section class="reply">
-            <p><strong>You asked:</strong> {{ question }}</p>
-            {% if answer_title %}
-            <p><strong>{{ answer_title }}</strong></p>
-            {% endif %}
-            <p>{{ answer }}</p>
-        </section>
-        {% endif %}
+        <section id="result" class="reply" hidden></section>
     </main>
+
+    <script>
+        const form = document.getElementById("ask-form");
+        const input = document.getElementById("question");
+        const result = document.getElementById("result");
+
+        function showMessage(text, isError) {
+            result.textContent = text;
+            result.className = isError ? "reply error" : "reply";
+            result.hidden = false;
+        }
+
+        form.addEventListener("submit", async (event) => {
+            event.preventDefault();
+
+            try {
+                const response = await fetch("/api/ask", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ question: input.value })
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    showMessage(data.error || "Something went wrong.", true);
+                    return;
+                }
+
+                showMessage(data.message, false);
+            } catch (error) {
+                showMessage("Could not reach the server. Please try again.", true);
+            }
+        });
+    </script>
 </body>
 </html>
